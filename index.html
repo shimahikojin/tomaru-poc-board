@@ -44,7 +44,6 @@
       padding: 20px 20px 40px;
     }
 
-    /* KPI Grid */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -59,51 +58,20 @@
       padding: 16px;
     }
 
-    .kpi-label {
-      font-size: 12px;
-      color: #6b6b6b;
-      margin-bottom: 8px;
-    }
-
-    .kpi-value {
-      font-size: 22px;
-      font-weight: 500;
-      margin-bottom: 4px;
-    }
-
+    .kpi-label { font-size: 12px; color: #6b6b6b; margin-bottom: 8px; }
+    .kpi-value { font-size: 22px; font-weight: 500; margin-bottom: 4px; }
     .kpi-value.red { color: #E24B4A; }
     .kpi-value.gray { color: #888780; }
+    .kpi-value.green { color: #639922; }
+    .kpi-target { font-size: 11px; color: #9b9b9b; margin-bottom: 8px; }
 
-    .kpi-target {
-      font-size: 11px;
-      color: #9b9b9b;
-      margin-bottom: 8px;
-    }
-
-    .progress-bar {
-      height: 4px;
-      background: #f0efeb;
-      border-radius: 2px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      border-radius: 2px;
-      transition: width 0.3s ease;
-    }
-
+    .progress-bar { height: 4px; background: #f0efeb; border-radius: 2px; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 2px; }
     .progress-fill.red { background: #E24B4A; }
     .progress-fill.gray { background: #888780; }
     .progress-fill.green { background: #639922; }
 
-    /* Section */
-    .section-title {
-      font-size: 13px;
-      font-weight: 500;
-      color: #6b6b6b;
-      margin-bottom: 8px;
-    }
+    .section-title { font-size: 13px; font-weight: 500; color: #6b6b6b; margin-bottom: 8px; }
 
     .status-card {
       background: #ffffff;
@@ -113,221 +81,117 @@
       margin-bottom: 24px;
     }
 
-    .row {
-      display: flex;
-      gap: 12px;
-      padding: 12px 16px;
-    }
+    .row { display: flex; gap: 12px; padding: 12px 16px; }
+    .row + .row { border-top: 0.5px solid rgba(0,0,0,0.06); }
 
-    .row + .row {
-      border-top: 0.5px solid rgba(0,0,0,0.06);
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      margin-top: 5px;
-      flex-shrink: 0;
-    }
-
+    .dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
     .dot-green { background: #639922; }
     .dot-yellow { background: #EF9F27; }
     .dot-red { background: #E24B4A; }
     .dot-gray { background: #888780; }
 
-    .row-content {
-      flex: 1;
-      min-width: 0;
-    }
+    .row-content { flex: 1; min-width: 0; }
+    .row-title { font-size: 13px; font-weight: 500; color: #1a1a1a; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .row-desc { font-size: 12px; color: #6b6b6b; margin-top: 2px; line-height: 1.6; }
 
-    .row-title {
-      font-size: 13px;
-      font-weight: 500;
-      color: #1a1a1a;
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .badge { display: inline-block; font-size: 11px; font-weight: 500; padding: 1px 8px; border-radius: 4px; white-space: nowrap; }
+    .badge-green { background: #EAF3DE; color: #3B6D11; }
+    .badge-yellow { background: #FAEEDA; color: #854F0B; }
+    .badge-red { background: #FCEBEB; color: #A32D2D; }
+    .badge-gray { background: #F1EFE8; color: #5F5E5A; }
 
-    .row-desc {
-      font-size: 12px;
-      color: #6b6b6b;
-      margin-top: 2px;
-      line-height: 1.6;
-    }
-
-    /* Badges */
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 500;
-      padding: 1px 8px;
-      border-radius: 4px;
-      white-space: nowrap;
-    }
-
-    .badge-green {
-      background: #EAF3DE;
-      color: #3B6D11;
-    }
-
-    .badge-yellow {
-      background: #FAEEDA;
-      color: #854F0B;
-    }
-
-    .badge-red {
-      background: #FCEBEB;
-      color: #A32D2D;
-    }
-
-    .badge-gray {
-      background: #F1EFE8;
-      color: #5F5E5A;
-    }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-      .kpi-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 480px) {
-      .kpi-grid {
-        grid-template-columns: 1fr;
-      }
-    }
+    @media (max-width: 768px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .kpi-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
 
   <header>
     <h1>Tomaru Medica | PoC進捗ボード</h1>
-    <p class="meta">最終更新：2026年4月14日<span>PoCスタートから14日経過（4/1〜）</span></p>
+    <p class="meta" id="header-meta"></p>
   </header>
 
   <main>
-
-    <!-- KPI Cards -->
-    <section class="kpi-grid">
-      <div class="kpi-card">
-        <p class="kpi-label">紹介件数</p>
-        <p class="kpi-value red">0件</p>
-        <p class="kpi-target">目標: 3件/月</p>
-        <div class="progress-bar"><div class="progress-fill red" style="width: 0%;"></div></div>
-      </div>
-      <div class="kpi-card">
-        <p class="kpi-label">患者ヒアリング</p>
-        <p class="kpi-value red">0人</p>
-        <p class="kpi-target">目標: 3〜5人</p>
-        <div class="progress-bar"><div class="progress-fill red" style="width: 0%;"></div></div>
-      </div>
-      <div class="kpi-card">
-        <p class="kpi-label">アンケート回収率</p>
-        <p class="kpi-value gray">—</p>
-        <p class="kpi-target">目標: 80%</p>
-        <div class="progress-bar"><div class="progress-fill gray" style="width: 0%;"></div></div>
-      </div>
-      <div class="kpi-card">
-        <p class="kpi-label">医師のリピート処方</p>
-        <p class="kpi-value gray">—</p>
-        <p class="kpi-target">目標: 1件</p>
-        <div class="progress-bar"><div class="progress-fill gray" style="width: 0%;"></div></div>
-      </div>
-    </section>
-
-    <!-- 東邦大学 × ルートイン -->
-    <section>
-      <p class="section-title">東邦大学 × ルートイン — 場所の整備状況</p>
-      <div class="status-card">
-
-        <div class="row">
-          <div class="dot dot-green"></div>
-          <div class="row-content">
-            <p class="row-title">バリアフリールーム借上 <span class="badge badge-green">完了</span></p>
-            <p class="row-desc">4/1〜6/1 ホテルルートイン東京蒲田。三者間基本合意書・宿泊覚書 締結済み</p>
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="dot dot-green"></div>
-          <div class="row-content">
-            <p class="row-title">患者説明資料（同意書） <span class="badge badge-green">完了</span></p>
-            <p class="row-desc">チェックボックス・患者署名欄付き。山下看護師が「このまま使う」と確認済み（4/6）</p>
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="dot dot-green"></div>
-          <div class="row-content">
-            <p class="row-title">看護師によるルームの実地見学 <span class="badge badge-green">完了</span></p>
-            <p class="row-desc">4/10 看護師3名がルートイン蒲田を見学。狩野先生も「確認してよかった」と返信（4/13）</p>
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="dot dot-yellow"></div>
-          <div class="row-content">
-            <p class="row-title">ベッド柵・付き添いベッドの設置 <span class="badge badge-yellow">回答待ち</span></p>
-            <p class="row-desc">山下看護師の指摘（転落リスク・付き添い宿泊不可）を受け、大嶋が志賀様に確認メール送信（4/13）。返答未着</p>
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="dot dot-yellow"></div>
-          <div class="row-content">
-            <p class="row-title">緊急時受け入れ方針 <span class="badge badge-yellow">院長確認中</span></p>
-            <p class="row-desc">狩野先生 → 酒井院長へ相談中。髙橋様（事務部）より、方針確定後に共有予定との連絡あり（4/9）</p>
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="dot dot-red"></div>
-          <div class="row-content">
-            <p class="row-title">患者への紹介・初回宿泊 <span class="badge badge-red">未達成</span></p>
-            <p class="row-desc">ベッド柵・緊急時方針が固まり次第、山下看護師が患者へ案内開始予定</p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- パートナー連携 -->
-    <section>
-      <p class="section-title">パートナー連携ステータス</p>
-      <div class="status-card">
-
-        <div class="row">
-          <div class="dot dot-red"></div>
-          <div class="row-content">
-            <p class="row-title">mairu tech — 覚書返送 <span class="badge badge-red">1週間超・未着</span></p>
-            <p class="row-desc">4/6 宮田様「数日中に返送」と回答済み。未着のまま。再催促が必要</p>
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="dot dot-red"></div>
-          <div class="row-content">
-            <p class="row-title">ルートイン — 手数料交渉（目標15%） <span class="badge badge-red">未着手</span></p>
-            <p class="row-desc">最初の宿泊実績が出てから交渉レバレッジが生まれる構造。今はまだ動けない段階</p>
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="dot dot-gray"></div>
-          <div class="row-content">
-            <p class="row-title">ルートイン — PR掲載許諾 <span class="badge badge-gray">条件付き完了</span></p>
-            <p class="row-desc">ロゴ・コメント不可。「提携先ホテル：ホテルルートイン東京蒲田」表記のみ許諾（4/3顔合わせ後）</p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
+    <section class="kpi-grid" id="kpi-container"></section>
+    <section id="toho-section"></section>
+    <section id="partner-section"></section>
   </main>
 
+  <script>
+// ====== データ（ここだけ編集すれば更新できる） ======
+
+const meta = {
+  lastUpdated: '2026-04-14',
+  pocStartDate: '2026-04-01',
+};
+
+const kpis = [
+  { label: '紹介件数', value: 0, unit: '件', target: 3, targetLabel: '目標: 3件/月', status: 'red' },
+  { label: '患者ヒアリング', value: 0, unit: '人', target: 5, targetLabel: '目標: 3〜5人', status: 'red' },
+  { label: 'アンケート回収率', value: null, unit: '%', target: 80, targetLabel: '目標: 80%', status: 'gray' },
+  { label: '医師のリピート処方', value: null, unit: '件', target: 1, targetLabel: '目標: 1件', status: 'gray' },
+];
+
+const tohoItems = [
+  { title: 'バリアフリールーム借上', badge: '完了', color: 'green', desc: '4/1〜6/1 ホテルルートイン東京蒲田。三者間基本合意書・宿泊覚書 締結済み' },
+  { title: '患者説明資料（同意書）', badge: '完了', color: 'green', desc: 'チェックボックス・患者署名欄付き。山下看護師が「このまま使う」と確認済み（4/6）' },
+  { title: '看護師によるルームの実地見学', badge: '完了', color: 'green', desc: '4/10 看護師3名がルートイン蒲田を見学。狩野先生も「確認してよかった」と返信（4/13）' },
+  { title: 'ベッド柵・付き添いベッドの設置', badge: '回答待ち', color: 'yellow', desc: '山下看護師の指摘（転落リスク・付き添い宿泊不可）を受け、大嶋が志賀様に確認メール送信（4/13）。返答未着' },
+  { title: '緊急時受け入れ方針', badge: '院長確認中', color: 'yellow', desc: '狩野先生 → 酒井院長へ相談中。髙橋様（事務部）より、方針確定後に共有予定との連絡あり（4/9）' },
+  { title: '患者への紹介・初回宿泊', badge: '未達成', color: 'red', desc: 'ベッド柵・緊急時方針が固まり次第、山下看護師が患者へ案内開始予定' },
+];
+
+const partnerItems = [
+  { title: 'mairu tech — 覚書返送', badge: '1週間超・未着', color: 'red', desc: '4/6 宮田様「数日中に返送」と回答済み。未着のまま。再催促が必要' },
+  { title: 'ルートイン — 手数料交渉（目標15%）', badge: '未着手', color: 'red', desc: '最初の宿泊実績が出てから交渉レバレッジが生まれる構造。今はまだ動けない段階' },
+  { title: 'ルートイン — PR掲載許諾', badge: '条件付き完了', color: 'gray', desc: 'ロゴ・コメント不可。「提携先ホテル：ホテルルートイン東京蒲田」表記のみ許諾（4/3顔合わせ後）' },
+];
+
+// ====== レンダリング ======
+
+function daysSince(startStr) {
+  const start = new Date(startStr);
+  const now = new Date(meta.lastUpdated);
+  return Math.floor((now - start) / (1000 * 60 * 60 * 24));
+}
+
+function renderMeta() {
+  const d = meta.lastUpdated.replace(/-/g, '/').replace(/^(\d{4})\/0?(\d+)\/0?(\d+)$/, (_, y, m, d) => `${y}年${m}月${d}日`);
+  const days = daysSince(meta.pocStartDate);
+  document.getElementById('header-meta').innerHTML = `最終更新：${d}<span>PoCスタートから${days}日経過（4/1〜）</span>`;
+}
+
+function renderKPIs() {
+  const container = document.getElementById('kpi-container');
+  container.innerHTML = kpis.map(k => {
+    const display = k.value === null ? '—' : `${k.value}${k.unit}`;
+    const pct = k.value === null ? 0 : Math.min(100, Math.round((k.value / k.target) * 100));
+    const colorClass = k.value === null ? 'gray' : (k.value > 0 ? 'green' : 'red');
+    return `<div class="kpi-card">
+      <p class="kpi-label">${k.label}</p>
+      <p class="kpi-value ${colorClass}">${display}</p>
+      <p class="kpi-target">${k.targetLabel}</p>
+      <div class="progress-bar"><div class="progress-fill ${colorClass}" style="width:${pct}%"></div></div>
+    </div>`;
+  }).join('');
+}
+
+function renderStatusSection(containerId, title, items) {
+  const el = document.getElementById(containerId);
+  const rows = items.map(item => `<div class="row">
+    <div class="dot dot-${item.color}"></div>
+    <div class="row-content">
+      <p class="row-title">${item.title} <span class="badge badge-${item.color}">${item.badge}</span></p>
+      <p class="row-desc">${item.desc}</p>
+    </div>
+  </div>`).join('');
+  el.innerHTML = `<p class="section-title">${title}</p><div class="status-card">${rows}</div>`;
+}
+
+renderMeta();
+renderKPIs();
+renderStatusSection('toho-section', '東邦大学 × ルートイン — 場所の整備状況', tohoItems);
+renderStatusSection('partner-section', 'パートナー連携ステータス', partnerItems);
+  </script>
 </body>
 </html>
